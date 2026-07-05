@@ -39,6 +39,12 @@ def test_scene_add_remove(dry_run):
     assert scene.add(Mobject()) is scene
 
 
+def test_wait_does_not_add_mobjects(dry_run):
+    scene = Scene()
+    scene.wait()
+    assert len(scene.mobjects) == 0
+
+
 def test_scene_time(dry_run):
     scene = Scene()
     assert scene.time == 0

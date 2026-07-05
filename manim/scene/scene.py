@@ -525,6 +525,11 @@ class Scene:
         for animation in animations:
             if animation.is_introducer():
                 continue
+            if isinstance(animation, Wait):
+                # Wait's mobject is only an internal placeholder: adding it
+                # to the scene would leak an empty Mobject per wait() call.
+                # See https://github.com/ManimCommunity/manim/issues/3040.
+                continue
             # Anything animated that's not already in the
             # scene gets added to the scene
             mob = animation.mobject
